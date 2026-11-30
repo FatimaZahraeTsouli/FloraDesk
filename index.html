@@ -1,1 +1,154 @@
-<link rel="stylesheet" href="./assets/css/style.css">
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion de pépinière</title>
+    <meta name="description"
+        content="FloraDesk est une application web de gestion d'inventaire pour les pépinières. Gérez vos plantes, suivez vos stocks et consultez les indicateurs clés facilement.">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+
+    <header class="bg-pink-900 w-full h-20 md:h-40 flex md:flex-row items-center justify-between px-4 md:px-10">
+
+        <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_sans_fond.png" alt="logo FloraDesk">
+
+        <nav class="flex justify-center gap-3 md:gap-4 my-0">
+
+            <a class="rounded-full h-10 w-20 md:h-15 md:w-40 flex items-center justify-center bg-pink-200 font-bold text-xs md:text-2xl text-pink-900"
+                href="index.html">
+                Dashboard
+            </a>
+
+            <a class="rounded-full h-10 w-20 md:h-15 md:w-40 flex items-center justify-center text-white bg-pink-900 font-bold text-xs md:text-2xl"
+                href="meteo.html">
+                Météo
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="relative">
+            <img class="w-full h-50 md:h-100 object-cover" src="assets/images/téléchargement.jpg" alt="hero-FloraDesk">
+            <div class="absolute inset-0 bg-black/50 h-50 md:h-100"></div>
+            <div class="absolute inset-0 z-10 flex items-center justify-center flex flex-col gap-0">
+                <h1 class="m-0 text-pink-100 text-xl md:text-8xl italic font-serif text-center">Bienvenue sur FloraDesk
+                </h1>
+                <p class="m-0 text-pink-100 text-xs md:text-4xl font-serif text-center italic"> Gérez votre pépinière,
+                    suivez vos
+                    stocks et prenez soin de vos plantes. </p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-10 max-w-6xl mx-auto px-4 gap-6">
+            <div class="rounded-2xl min-h-40 w-full bg-pink-200 p-6 shadow-xl shadow-pink-900">
+                <p id="reference" class="font-semibold text-pink-900 text-4xl"></p>
+                <p class="font-serif text-black text-2xl">Références</p>
+            </div>
+            <div class="rounded-2xl min-h-40 w-full bg-pink-200 p-6 shadow-xl shadow-pink-900">
+                <p id="plantes" class="font-semibold text-pink-900 text-4xl"></p>
+                <p class="font-serif text-black text-2xl flex whitespace-nowrap">Plantes en stock</p>
+            </div>
+            <div class="rounded-2xl min-h-40 w-full bg-pink-200 p-6 shadow-xl shadow-pink-900">
+                <p id="valeur" class="font-semibold text-pink-900 text-4xl"></p>
+                <p class="font-serif text-black text-2xl">Valeur totale</p>
+            </div>
+        </section>
+
+        <section class="mt-10 bg-pink-100 rounded-2xl min-h-screen px-4 md:px-10 py-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-6xl font-serif italic pt-10"> Inventaire</h2>
+                    <p class="text-xl font-semibold italic text-gray-500">Découvrez et gérez votre collection de plantes
+                    </p>
+                </div>
+                <div>
+                    <button id="Ajouter"
+                        class="rounded-full font-semibold text-xl text-pink-100 bg-pink-900 h-15 w-35 mt-10 hover:bg-pink-800">Ajouter</button>
+                </div>
+            </div>
+
+            <section class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-2">
+                    <input class="w-full px-3 h-10 bg-white border border-gray-300 rounded-2xl"
+                        placeholder="Rechercher une plante" type="text" id="rechercher">
+                </div>
+                <div>
+                    <select class="text-pink-900 bg-white rounded-2xl font-semibold border-none h-10 w-full px-3"
+                        name="filtre" id="filtre">
+                        <option value="tous">Toutes les catégorie</option>
+                        <option value="exterieur">Plantes d'extérieur</option>
+                        <option value="interieur">Plantes d'intérieur</option>
+                        <option value="aromatique">Plantes aromatique</option>
+                        <option value="fruitier">Arbre fruitier</option>
+                    </select>
+                </div>
+                <div>
+                    <select class="text-pink-900 bg-white rounded-2xl font-semibold border-none h-10 w-full  px-3"
+                        name="trier" id="trier">
+                        <option value="alphabet">A -> Z</option>
+                        <option value="prix">Prix croissant</option>
+                        <option value="quantite">Quantité croissante</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="listePlantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+                <article>
+
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden max-w-sm border border-pink-100">
+
+                        <div class="relative">
+                            <img id="imagecarte" src="https://images.unsplash.com/photo-1591989331039-f645c3d7888c?auto=format&fit=crop&w=600&q=80"
+                                alt="Menthe poivrée" class="w-full h-52 object-cover">
+
+                            <span id="categoriecarte" class="absolute top-3 right-3 bg-pink-100 text-pink-900 px-3 py-1 rounded-full text-sm font-semibold"> Aromatique </span>
+                        </div>
+
+                        <div class="p-5">
+
+                            <div class="mb-4">
+                                <h3 id="nomcarte" class="text-2xl font-bold text-pink-950"> Menthe Poivrée </h3>
+                                <p id="scientifiquenom" class="text-gray-400 italic text-sm"> Mentha piperita </p>
+                            </div>
+
+                            <div class="space-y-2 text-gray-600 text-sm">
+                                <p id="expositioncarte">☀️ Exposition : Mi-ombre</p>
+                                <p id="arrosagecarte">💧 Arrosage : Fréquent</p>
+                                <p id="quantitecarte">🌱 Quantité : 7 plantes</p>
+                            </div>
+
+                            <div class="flex justify-between items-center mt-5 pt-4 border-t border-pink-100">
+                                <p id="prixcarte" class="text-2xl font-bold text-pink-900"> 35 DH </p>
+
+                                <span id="stockcarte" class="text-green-700 bg-green-100 px-3 py-1 rounded-full text-xs font-semibold"> En stock </span>
+                            </div>
+
+                            <div class="flex gap-3 mt-5">
+                                <button id="modifiercarte" class="flex-1 bg-pink-900 text-white py-2 rounded-xl hover:bg-pink-800"> Modifier </button>
+
+                                <button id="supprimercarte" class="flex-1 border border-pink-900 text-pink-900 py-2 rounded-xl hover:bg-pink-50"> Supprimer </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </article>
+            </section>
+        </section>
+
+    </main>
+    <footer class="bg-pink-900 h-50 flex flex-col justify-between">
+        <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_sans_fond.png" alt="logo-floradesk">
+        <p class="text-center font-semibold text-2xl">Tous droits réservés</p>
+    </footer>
+
+</body>
+
+</html>

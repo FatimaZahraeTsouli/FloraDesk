@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Météo</title>
+    <meta name="description"
+        content="Consultez les conditions météorologiques en temps réel avec FloraDesk. Découvrez la température, le vent et les précipitations pour adapter l'entretien et l'arrosage de vos plantes.">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+
+
+
+    <header class="bg-amber-50 w-full h-20 md:h-40 flex md:flex-row items-center justify-between px-4 md:px-10">
+
+        <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_texte_384D38.png" alt="logo FloraDesk">
+
+        <nav class="flex justify-center gap-3 md:gap-4 my-0">
+
+            <a class="rounded-full h-10 w-20 md:h-15 md:w-40 flex items-center justify-center font-bold text-xs md:text-2xl text-[#384D38]" 
+                href="index.html">
+                Dashboard
+            </a>
+
+            <a class="rounded-full h-10 w-20 md:h-15 md:w-40 flex items-center justify-center text-white bg-[#384D38] font-bold text-xs md:text-2xl"
+                href="meteo.html">
+                Météo
+            </a>
+
+        </nav>
+    </header>
+    <main>
+
+            <section class="relative">
+                <img class="w-full h-50 md:h-100 object-cover" src="assets/images/fleurs-sous-la-pluie-4025020.webp"
+                    alt="hero-FloraDesk">
+                <div class="absolute inset-0 bg-black/50 h-50 md:h-100"></div>
+                <div class="absolute inset-0 z-10 flex items-center justify-center flex flex-col gap-0">
+                    <h1 class="m-0 text-lime-100 text-xl md:text-8xl italic font-serif text-center"> Météo de la pépiniere </h1>
+                    <p class="m-0 text-lime-100 text-xs md:text-4xl font-serif text-center italic"> Planifier l'entretien de vos plantes selon la météo. </p>
+                </div>
+            </section>
+
+        <section class="h-100 mt-10 mx-10">
+            <select class=" w-200 h-12 border rounded-2xl bg-white text-[#384D38] font-semibold text-2xl px-4" name="ville" id="ville">
+                <option value="rabat">Rabat</option>
+                <option value="casablanca">CasaBlanca</option>
+                <option value="fes">Fes</option>
+                <option value="meknes">Meknes</option>
+                <option value="tanger">Tanger</option>
+                <option value="tetouan">Tetouan</option>
+                <option value="oujda">Oujda</option>
+                <option value="nador">Nador</option>
+                <option value="safi">Safi</option>
+                <option value="youssofiya">Youssofiya</option>
+                <option value="saouira">Saouira</option>
+            </select>
+            <button class="bg-[#384D38] text-white h-12 w-40 border rounded-2xl text-2xl" id="rechercherville">Rechercher</button>
+
+        </section>
+
+
+
+
+
+    </main>
+    <footer class="bg-[#384D38] h-50 flex flex-col justify-between">
+        <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_sans_fond.png" alt="logo-floradesk">
+        <p class="italic font-serif text-white text-3xl px-10">Des plantes en bonnes santé, toute l'année.</p>
+        <p class="text-center font-thin text-xl text-white">Tous droits réservés</p>
+    </footer>
+
+</body>
+
+</html>
