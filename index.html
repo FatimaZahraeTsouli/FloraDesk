@@ -9,6 +9,7 @@
         content="FloraDesk est une application web de gestion d'inventaire pour les pépinières. Gérez vos plantes, suivez vos stocks et consultez les indicateurs clés facilement.">
     <link rel="stylesheet" href="./assets/css/style.css">
     <script src="./src/plants.js"></script>
+    <script type="module" src="./src/main.js"></script>
 </head>
 
 <body>
@@ -110,6 +111,139 @@
         <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_sans_fond.png" alt="logo-floradesk">
         <p class="text-center font-semibold text-2xl">Tous droits réservés</p>
     </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="formulaireModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center">
+
+        <section class="bg-pink-100 w-full max-w-4xl max-h-[90vh] overflow-y-auto mx-4 rounded-2xl p-6">
+
+            <h3 class="font-bold text-4xl px-10">Nouvelle plante</h3>
+            <p class="font-serif italic text-2xl px-10">Ajouter une nouvelle référence a votre inventaire.</p>
+
+            <div class="bg-pink-900 w-180 h-px mx-6 mt-10 flex justify-center"></div>
+
+            <form class="px-10" action="submit">
+                <p class="bg-pink-200 text-pink-900 font-semibold text-3xl h-10 mx-4 px-4 rounded-2xl mt-10">
+                    Informations générales</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 mt-10 gap-2">
+
+                    <div class="grid grid-cols-1">
+                        <label class="font-bold" for="name">Nom</label>
+                        <input placeholder="ex: Marjolaine Douce"
+                            class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80" type="text"
+                            required>
+                    </div>
+
+                    <div class="grid grid-cols-1">
+                        <label class="font-bold" for="scientifiquename">Nom scientifique</label>
+                        <input placeholder="ex: Origanum majorana"
+                            class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80" type="text">
+                    </div>
+
+                    <div class="grid grid-cols-1">
+                        <label class="font-bold" for="category">Catégorie</label>
+                        <select class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80"
+                            name="category" id="category" required>
+                            <option value="aromatique">Aromatique</option>
+                            <option value="interieur">Plantes d'intérieur</option>
+                            <option value="fruitier">Arbre fruitier</option>
+                            <option value="succulente">Succulente</option>
+                            <option value="ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1">
+                        <label class="font-bold" for="exposition">Exposition</label>
+                        <select class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80"
+                            name="exposition" id="exposition">
+                            <option value="mi-ombre">Mi-ombre</option>
+                            <option value="plein-soleil">Plein soleil</option>
+                            <option value="lumière-indirecte">Lumière indirecte</option>
+                            <option value="ombre">Ombre</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1">
+                        <label class="font-bold" for="watering">Arrosage</label>
+                        <select class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80"
+                            name="arrosage" id="arrosage">
+                            <option value="frequent">Fréquent</option>
+                            <option value="faible">Faible</option>
+                            <option value="Modere">Modéré</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="bg-pink-200 text-pink-900 font-semibold text-3xl h-10 mx-4 px-4 rounded-2xl mt-10">Stock
+                        et prix</p>
+
+                    <div class="flex mt-10 gap-10">
+                        <div class="grid grid-cols-1">
+                            <label class="font-bold" for="quantite">Quantité</label>
+                            <input placeholder="ex: 46"
+                                class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8"
+                                type="number" required>
+                        </div>
+
+                        <div class="grid grid-cols-1">
+                            <label class="font-bold" for="price">Prix</label>
+                            <input placeholder="ex: 231"
+                                class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8"
+                                type="number" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="bg-pink-200 text-pink-900 font-semibold text-3xl h-10 mx-4 px-4 rounded-2xl mt-10">Image
+                        de la plante</p>
+
+                    <div class="grid grid-cols-1 mt-10 border-pink-900 bg-pink-200 p-10 text-center rounded-2xl">
+                        <label class="font-bold text-pink-900" for="image">Ajouter une image</label>
+                        <p class="font-semibold text-pink-800">Coller l'url de votre image ici.</p>
+                        <input class="border rounded-xl border-pink-900 px-3 flex justify-center h-10" type="url"
+                            id="image" name="image" placeholder="https://exemple.com/plante.jpg">
+                    </div>
+                </div>
+
+                <div class="mt-10 mb-40 pb-8 flex gap-4 justify-center">
+                    <button id="ajouterform"
+                        class="bg-pink-900 text-white font-semibold h-10 w-60 border rounded-2xl text-2xl"> +
+                        Ajouter</button>
+                    <button id="annulerform"
+                        class="bg-pink-100 text-black font-semibold h-10 w-60 border rounded-2xl text-2xl">Annuler</button>
+                </div>
+            </form>
+
+
+
+        </section>
+
+    </div>
+
+
+
+
+
+
+
 
 </body>
 

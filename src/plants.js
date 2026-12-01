@@ -1,6 +1,6 @@
 
 
-async function chargerplantes(){
+export async function chargerplantes(){
     try{
         const reponse = await fetch("./plants.json");
         const plantes = await reponse.json();
@@ -73,4 +73,3 @@ async function chargerplantes(){
         console.log(error);
     }
 }
-chargerplantes();
