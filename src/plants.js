@@ -28,12 +28,44 @@ async function chargerplantes(){
             const nomscientifique = document.createElement("p");
             nomscientifique.textContent = plante.scientificName;
             nomscientifique.className = "text-gray-400 italic text-sm";
+            const information = document.createElement("div");
+            information.classList.add("space-y-2", "text-gray-600", "text-sm");
+            const exposition = document.createElement("p");
+            exposition.textContent = "☀️ Exposition : " + plante.exposition;
+            const arrosage = document.createElement("p");
+            arrosage.textContent = "💧 Arrosage : " + plante.watering;
+            const quantite = document.createElement("p");
+            quantite.textContent = "🌱 Quantité : " + plante.quantity;
+            const zoneprix = document.createElement("div");
+            zoneprix.classList.add("flex", "justify-between", "items-center", "mt-5", "pt-4", "border-t", "border-pink-100");
+            const prix = document.createElement("p");
+            prix.textContent = plante.price + " DH";
+            prix.className = "text-2xl font-bold text-pink-900";
+            const zonebottons = document.createElement("div");
+            zonebottons.classList.add("flex", "gap-3", "mt-5");
+            const modifier = document.createElement("button");
+            modifier.textContent = "Modifier";
+            modifier.className = "flex-1 bg-pink-900 text-white py-2 rounded-xl hover:bg-pink-800";
+            const supprimer = document.createElement("button");
+            supprimer.textContent = "Supprimer";
+            supprimer.className = "flex-1 border border-pink-900 text-pink-900 py-2 rounded-xl hover:bg-pink-50";
+            const stock = document.createElement("span");
+            if (plante.quantity <= 5 ){
+                stock.textContent = "stock critique";
+                stock.classList.add("bg-red-100", "text-red-700", "px-3", "py-1", "rounded-full", "text-xs", "font-semibold");
+            } else {
+                stock.textContent = "En stock";
+                stock.classList.add("text-green-700", "bg-green-100", "px-3", "py-1", "rounded-full", "text-xs", "font-semibold");
+            }
             carte.appendChild(contenu);
             contenu.appendChild(zoneimage);
             contenu.appendChild(details);
             zoneimage.append(image, categorie);
             details.appendChild(entete);
-            entete.append(nom, nomscientifique);
+            entete.append(nom, nomscientifique, information, zoneprix, zonebottons);
+            zonebottons.append(modifier, supprimer);
+            zoneprix.append(prix, stock);
+            information.append(exposition, arrosage, quantite);
             liste.appendChild(carte);
         });
     }
