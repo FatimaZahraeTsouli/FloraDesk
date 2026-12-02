@@ -12,10 +12,6 @@
 </head>
 
 <body>
-
-
-
-
     <header class="bg-amber-50 w-full h-20 md:h-40 flex md:flex-row items-center justify-between px-4 md:px-10">
 
         <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_texte_384D38.png" alt="logo FloraDesk">
@@ -73,26 +69,30 @@
             <img class="w-full h-full rounded-2xl opacity-80" src="assets/images/meteo.jpg.jpg" alt="photo-meteo">
 
             <div class="absolute inset-0 flex items-center justify-evenly mx-6">
-            <div class="flex flex-col gap-20 -translate-y-10">
-                <div>
-                <p id="villecarte" class="font-semibold text-s md:text-xl h-10 w-20 md:w-30 rounded-2xl bg-gray-300 text-black text-center">Rabat</p>
+                <div class="flex flex-col gap-20 -translate-y-10">
+                    <div>
+                        <p id="villecarte"
+                            class="font-semibold text-s md:text-xl h-10 w-20 md:w-30 rounded-2xl bg-gray-300 text-black text-center">
+                            Rabat</p>
+                    </div>
+                    <div>
+                        <p id="degree" class="font-bold text-3xl md:text-6xl">22°C</p>
+                        <p id="etat" class="font-thin text-xl md:text-4xl text-gray-600">Partiellement nuageux</p>
+                    </div>
                 </div>
-                <div>
-                <p id="degree" class="font-bold text-3xl md:text-6xl">22°C</p>
-                <p id="etat" class="font-thin text-xl md:text-4xl text-gray-600">Partiellement nuageux</p>
+                <div class="w-px h-120 bg-white"></div>
+                <div class="flex flex-col gap-10 mx-2">
+                    <div>
+                        <p class="font-thin text-xl md:text-4xl text-gray-600 flex flex-items items-center"> <i
+                                data-lucide="wind" class="w-10 h-10"></i>Vent</p>
+                        <p id="vent" class="font-semibold text-3xl md:text-6xl">12Km/h</p>
+                    </div>
+                    <div>
+                        <p class="font-thin text-xl md:text-4xl text-gray-600 flex flex-items items-center"><i
+                                data-lucide="droplet" class="w-10 h-10"></i> Précipitations</p>
+                        <p id="precipitations" class="font-semibold text-3xl md:text-6xl">0 mm</p>
+                    </div>
                 </div>
-            </div>
-            <div class="w-px h-120 bg-white"></div>
-            <div class="flex flex-col gap-10 mx-2">
-                <div>
-                    <p class="font-thin text-xl md:text-4xl text-gray-600 flex flex-items items-center"> <i data-lucide="wind" class="w-10 h-10"></i>Vent</p>
-                    <p id="vent" class="font-semibold text-3xl md:text-6xl">12Km/h</p>
-                </div>
-                <div>
-                    <p class="font-thin text-xl md:text-4xl text-gray-600 flex flex-items items-center"><i data-lucide="droplet" class="w-10 h-10"></i> Précipitations</p>
-                    <p id="precipitations" class="font-semibold text-3xl md:text-6xl">0 mm</p>
-                </div>
-            </div>
             </div>
         </section>
 
@@ -101,49 +101,29 @@
             <p class="text-2xl italic font-semibold px-10">Adapter vous selon les conditions météo.</p>
 
             <article class="mx-0 md:mx-30 p-10 mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-center">
-            <div class="rounded-2xl w-80 md:px-10 p-5 bg-[#384D38] text-white">
-                <p class="text-center text-2xl font-semibold mb-4">Forte chaleur</p>
-                <p class="text-center text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du soleil directe.</p>
-  
-            </div>
                 <div class="rounded-2xl w-80 md:px-10 p-5 bg-[#384D38] text-white">
-                <p class="text-center text-2xl font-semibold mb-4">Forte chaleur</p>
-                <p class="text-center text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du soleil directe.</p>
-  
-            </div>
+                    <p class="text-center text-2xl font-semibold mb-4">Forte chaleur</p>
+                    <p class="text-center text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du soleil
+                        directe.</p>
+
+                </div>
+                <div class="rounded-2xl w-80 md:px-10 p-5 bg-[#384D38] text-white">
+                    <p class="text-center text-2xl font-semibold mb-4">Forte chaleur</p>
+                    <p class="text-center text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du soleil
+                        directe.</p>
+
+                </div>
                 <div class="rounded-2xl w-80 md:px-10 p-5 bg-[#384D38]">
-                <p class="text-center text-white text-2xl font-semibold mb-4">Forte chaleur</p>
-                <p class="text-center text-white text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du soleil directe.</p>
-  
-            </div>
+                    <p class="text-center text-white text-2xl font-semibold mb-4">Forte chaleur</p>
+                    <p class="text-center text-white text-xl font-thin">Arrosez tot le matin, et protégez vos plantes du
+                        soleil directe.</p>
 
+                </div>
             </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         </section>
 
-
-
-
-
     </main>
+
     <footer class="bg-[#384D38] h-50 flex flex-col justify-between mt-10">
         <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_sans_fond.png" alt="logo-floradesk">
         <p class="italic font-serif text-white text-3xl px-10">Des plantes en bonnes santé, toute l'année.</p>
@@ -151,9 +131,8 @@
     </footer>
 
     <script>
-    lucide.createIcons();
-</script>
+        lucide.createIcons();
+    </script>
 
 </body>
-
 </html>

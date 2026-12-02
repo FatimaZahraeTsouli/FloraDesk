@@ -1,11 +1,19 @@
+const erreur = document.getElementById("erreur");
 
-
+export let tableauplantes = [];
 export async function chargerplantes(){
     try{
+        if (tableauplantes.length === 0){
         const reponse = await fetch("./plants.json");
-        const plantes = await reponse.json();
+        if (!reponse.ok){
+            throw new Error ("Error lors du chargements du plantes!!!");
+        }
+        const data = await reponse.json();
+        tableauplantes = data.plants;
+        }
         const liste = document.getElementById("listePlantes");
-        plantes.plants.forEach(plante => {
+        liste.innerHTML = "";
+        tableauplantes.forEach(plante => {
             const carte = document.createElement("article");
             const contenu = document.createElement("div");
             contenu.className = "bg-white rounded-2xl shadow-lg overflow-hidden max-w-sm border border-pink-100";
@@ -70,6 +78,8 @@ export async function chargerplantes(){
         });
     }
     catch(error) {
+        erreur.textContent = error;
+        erreur.classList.remove("hidden");
         console.log(error);
     }
 }
