@@ -154,7 +154,7 @@ formajouter.addEventListener("submit", async function (event) {
             "price": Number(prix),
             "image": imageURL
         };
-        tableauplantes.push(nouvelleplante);
+        tableauplantes.unshift(nouvelleplante);
     }
         formajouter.classList.add("hidden");
         formajouter.reset();
@@ -164,6 +164,9 @@ formajouter.addEventListener("submit", async function (event) {
         messageetat.classList.remove("hidden");
         messageetat.textContent = mode === "modifier" ? "Modification effectuée avec succès"
         : "Ajouter avec succés";
+        setTimeout(function(){
+            messageetat.classList.add("hidden");
+        }, 3000);
     } catch (error) {
         erreurajout.textContent = "Une erreur est survenue lors de l'ajout.";
         erreurajout.classList.remove("hidden");
@@ -182,6 +185,11 @@ formajouter.addEventListener("submit", async function (event) {
     tableauplantes.splice(index, 1);
     chargerplantes();
     modalsuppression.classList.add("hidden");
+    messageetat.classList.remove("hidden");
+    messageetat.textContent = "Supprimer avec succées";
+    setTimeout(function() {
+        messageetat.classList.add("hidden");
+    }, 3000);
 })
     annulermodal.addEventListener("click", function(){
     modalsuppression.classList.add("hidden");

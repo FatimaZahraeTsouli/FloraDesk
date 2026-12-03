@@ -39,7 +39,12 @@ export async function chargerplantes(plantes = null) {
         liste.innerHTML = "";
         if (plantes.length === 0) {
             const rien = document.createElement("p");
+            if(tableauplantes.length === 0){
+                rien.textContent = "Aucune plante disponible pour le moment!";
+            }
+            else {
             rien.textContent = "Aucune plante trouvée!";
+            };
             rien.classList.add("text-4xl", "font-semibold", "flex", "text-center", "justify-center", "items-center", "w-full", "col-span-full", "min-h-[50vh]");
             liste.appendChild(rien);
             return;
