@@ -2,7 +2,7 @@ const erreur = document.getElementById("erreur");
 const modalsuppression = document.getElementById("modalsuppression");
 
 export let tableauplantes = [];
-export async function chargerplantes(){
+export async function chargerplantes(plantes = null){
     try{
         if (tableauplantes.length === 0){
         const reponse = await fetch("./plants.json");
@@ -12,9 +12,19 @@ export async function chargerplantes(){
         const data = await reponse.json();
         tableauplantes = data.plants;
         }
+        if (plantes === null){
+            plantes = tableauplantes
+        }
         const liste = document.getElementById("listePlantes");
         liste.innerHTML = "";
-        tableauplantes.forEach((plante, index) => {
+        if (plantes.length === 0){
+            const rien = document.createElement("p");
+            rien.textContent = "Aucune plante trouvée!";
+            rien.classList.add("text-4xl", "font-semibold", "flex", "text-center", "justify-center", "items-center", "w-full", "col-span-full", "min-h-[50vh]");
+            liste.appendChild(rien);
+            return;
+        }
+        plantes.forEach((plante, index) => {
             const carte = document.createElement("article");
             const contenu = document.createElement("div");
             contenu.className = "bg-white rounded-2xl shadow-lg overflow-hidden max-w-sm border border-pink-100";

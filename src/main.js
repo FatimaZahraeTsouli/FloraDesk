@@ -1,7 +1,7 @@
 import { chargerplantes, tableauplantes } from "./plants.js";
 import { validernom, validercategorie, validerquantite, validerprix } from "./validation.js";
 import { totaleplantes, totaleprix, referencetotale} from "./calculs.js";
-import {rechercher} from "./search.js";
+import {rechercher, filtrer} from "./search.js";
 
 const formajouter = document.getElementById("formulaireModal");
 const Ajouter = document.getElementById("Ajouter");
@@ -174,3 +174,4 @@ referencetotale();
 
 // recherche, tri et filtrage 
 rechercher();
+filtrer();

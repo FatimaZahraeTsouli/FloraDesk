@@ -1,15 +1,36 @@
-import {tableauplantes } from "./plants.js";
+import {chargerplantes, tableauplantes } from "./plants.js";
 
 
 
-const rechercher = document.getElementById("rechercher");
-const filtre = document.getElementById*("filtre");
-const trier = document.getElementById("trier");
+const rechercherinput = document.getElementById("rechercher");
+const filtreinput = document.getElementById("filtre");
+const trierinput = document.getElementById("trier");
 
 
-
+// rechercher une plante 
 export function rechercher(){
-    const recherche = rechercher.value;
-    const names = tableauplantes.map(plants, plants.name)
+    rechercherinput.addEventListener("input", function(){
+        const recherche = rechercherinput.value.toLowerCase().trim();
+        const resultat = tableauplantes.filter(plants => 
+            plants.name.toLowerCase().includes(recherche)
+        );
+        chargerplantes(resultat);
+    });
+}
 
+// filtrer les plante 
+
+export function filtrer(){
+    filtreinput.addEventListener("change", function(){
+        const filtre = filtreinput.value;
+                if(filtre === "tous"){
+            chargerplantes();
+        }else {
+            
+            const resultat = tableauplantes.filter(plants => 
+                plants.category === filtre
+            );
+            chargerplantes(resultat); 
+        };
+    });
 }
