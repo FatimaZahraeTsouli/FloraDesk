@@ -1,5 +1,7 @@
 import { chargerplantes, tableauplantes } from "./plants.js";
 import { validernom, validercategorie, validerquantite, validerprix } from "./validation.js";
+import { totaleplantes, totaleprix, referencetotale} from "./calculs.js";
+import {rechercher} from "./search.js";
 
 const formajouter = document.getElementById("formulaireModal");
 const Ajouter = document.getElementById("Ajouter");
@@ -19,6 +21,12 @@ const erreurcategorie = document.getElementById("erreurcategorie");
 const erreurquantite = document.getElementById("erreurquantite");
 const erreurprix = document.getElementById("erreurprix");
 const erreurimage = document.getElementById("erreurimage");
+const messageetat = document.getElementById("message-etat");
+const modalsuppression = document.getElementById("modalsuppression");
+const supprimermodal = document.getElementById("supprimermodal");
+const annulermodal = document.getElementById("annulermodal");
+
+
 
 
 // afficher les plantes dans la page 
@@ -35,6 +43,7 @@ Ajouter.addEventListener("click", function () {
 
 
 // ajouter une nouvelle plante
+// valider inputs
 
 nominput.addEventListener("input", function () {
     if (!validernom(nominput.value)) {
@@ -78,32 +87,7 @@ prixinput.addEventListener("input", function () {
     }
 })
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// valider a la soumission 
 formajouter.addEventListener("submit", async function (event) {
     event.preventDefault();
     erreurajout.classList.add("hidden");
@@ -142,7 +126,7 @@ formajouter.addEventListener("submit", async function (event) {
             imageURL = URL.createObjectURL(image);
         }
         const nouvelleplante = {
-            "id": crypto.randomUUID(),
+            "id": "plt-" + String(Number(tableauplantes[tableauplantes.length - 1].id.slice(4)) + 1).padStart(3, "0"),
             "name": nom,
             "scientificName": nomscientifique,
             "category": categorie,
@@ -152,16 +136,41 @@ formajouter.addEventListener("submit", async function (event) {
             "price": Number(prix),
             "image": imageURL
         };
-        console.log("Nouvelle plante créée", nouvelleplante);
+        console.log(nouvelleplante.id);
         tableauplantes.push(nouvelleplante);
         formajouter.classList.add("hidden");
+        formajouter.reset();
         await chargerplantes();
-        console.log("Plante ajoutée", tableauplantes);
+        messageetat.classList.remove("hidden");
+        messageetat.textContent = "Ajouter avec succés";
     } catch (error) {
         erreurajout.textContent = "Une erreur est survenue lors de l'ajout.";
         erreurajout.classList.remove("hidden");
         console.error(error);
-
+        messageetat.classList.remove("hidden");
+        messageetat.classList.add("text-red-500");
+        messageetat.textContent = "Echec d'ajout!!";
     }
 
 })
+
+
+// supprimer une plante
+    supprimermodal.addEventListener("click", function(){
+    const index = this.closest("article");
+    tableauplantes.splice(index, 1);
+    chargerplantes();
+    modalsuppression.classList.add("hidden");
+})
+    annulermodal.addEventListener("click", function(){
+    modalsuppression.classList.add("hidden");
+})
+
+// remplissage du cartes de valeur 
+totaleplantes();
+totaleprix();
+referencetotale();
+
+
+// recherche, tri et filtrage 
+rechercher();

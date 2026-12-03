@@ -1,4 +1,5 @@
 const erreur = document.getElementById("erreur");
+const modalsuppression = document.getElementById("modalsuppression");
 
 export let tableauplantes = [];
 export async function chargerplantes(){
@@ -13,7 +14,7 @@ export async function chargerplantes(){
         }
         const liste = document.getElementById("listePlantes");
         liste.innerHTML = "";
-        tableauplantes.forEach(plante => {
+        tableauplantes.forEach((plante, index) => {
             const carte = document.createElement("article");
             const contenu = document.createElement("div");
             contenu.className = "bg-white rounded-2xl shadow-lg overflow-hidden max-w-sm border border-pink-100";
@@ -54,7 +55,7 @@ export async function chargerplantes(){
             const modifier = document.createElement("button");
             modifier.textContent = "Modifier";
             modifier.className = "flex-1 bg-pink-900 text-white py-2 rounded-xl hover:bg-pink-800";
-            const supprimer = document.createElement("button");
+            let supprimer = document.createElement("button");
             supprimer.textContent = "Supprimer";
             supprimer.className = "flex-1 border border-pink-900 text-pink-900 py-2 rounded-xl hover:bg-pink-50";
             const stock = document.createElement("span");
@@ -75,8 +76,15 @@ export async function chargerplantes(){
             zoneprix.append(prix, stock);
             information.append(exposition, arrosage, quantite);
             liste.appendChild(carte);
-        });
-    }
+            
+            
+            // supprimer une plante 
+            supprimer.addEventListener("click", function(){
+                modalsuppression.classList.remove("hidden");
+            })
+});
+
+}
     catch(error) {
         erreur.textContent = error;
         erreur.classList.remove("hidden");

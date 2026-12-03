@@ -11,6 +11,7 @@
     <script type="module" src="./src/plants.js"></script>
     <script type="module" src="./src/validation.js"></script>
     <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/calculs.js"></script>
 </head>
 
 <body>
@@ -222,9 +223,24 @@
                     <button id="annulerform" type="button"
                         class="bg-pink-100 text-black font-semibold h-10 w-60 border rounded-2xl text-2xl">Annuler</button>
                 </div>
+            </section>
+        </div>
     </form>
-    </section>
+<div class="text-2xl font-semibold fixed bottom-5 left-5 z-50 w-80 text-center rounded-2xl h-10">
+    <p class="bg-pink-100 text-pink-800 hidden" id="message-etat"></p>
+</div>
+
+<div id="modalsuppression" class="hidden fixed inset-0 z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-pink-100 w-150 h-80 rounded-2xl flex justify-center items-center gap-10">
+    <div class="space-y-8">
+    <p class="text-red-500 text-5xl font-bold text-center">Supprimer</p>
+    <p class="text-2xl font-semibold text-center">Etes-vous sur de supprimer cette carte</p>
+    <div>
+    <button id="supprimermodal" class="bg-red-500 text-center rounded-2xl w-50 h-10">Supprimer</button>
+    <button id="annulermodal" class="bg-gray-300 text-center rounded-2xl w-50 h-10">Annuler</button>
     </div>
+    </div>
+</div>
+
 </body>
 
 </html>
