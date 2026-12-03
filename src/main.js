@@ -35,6 +35,9 @@ await chargerplantes();
 
 // ouvrir et fermer la form 
 Ajouter.addEventListener("click", function () {
+    resetmode();
+    ajouterform.textContent = "Ajouter";
+    formajouter.reset();
     formajouter.classList.remove("hidden");
 })
 
@@ -122,8 +125,8 @@ formajouter.addEventListener("submit", async function (event) {
         erreurprix.textContent = "Prix invalide, Veuillez entrez un prix valide!!"
         return;
     }
+    let mode = getmode();
     try {
-        const mode = getmode();
         if (mode === "modifier"){
             const id = getID();
             const index = tableauplantes.findIndex(plants => plants.id === id);
@@ -161,19 +164,27 @@ formajouter.addEventListener("submit", async function (event) {
         resetmode();
         ajouterform.textContent = "Ajouter";
         await chargerplantes();
-        messageetat.classList.remove("hidden");
+        messageetat.classList.remove("hidden", "text-red-500");
         messageetat.textContent = mode === "modifier" ? "Modification effectuée avec succès"
         : "Ajouter avec succés";
         setTimeout(function(){
             messageetat.classList.add("hidden");
         }, 3000);
     } catch (error) {
-        erreurajout.textContent = "Une erreur est survenue lors de l'ajout.";
+        erreurajout.textContent = "Une erreur est survenue. Veuillez réessayer!!";
         erreurajout.classList.remove("hidden");
+        setTimeout(function () {
+            erreurajout.classList.add("hidden"); 
+        }, 3000);
         console.error(error);
         messageetat.classList.remove("hidden");
         messageetat.classList.add("text-red-500");
-        messageetat.textContent = "Echec d'ajout!!";
+        messageetat.textContent = mode === "modifier"
+            ? "Échec de modification !"
+            : "Échec d'ajout !";
+        setTimeout(function() {
+            messageetat.classList.add("hidden");    
+        }, 3000);
     }
 
 })
@@ -181,6 +192,7 @@ formajouter.addEventListener("submit", async function (event) {
 
 // supprimer une plante
     supprimermodal.addEventListener("click", function(){
+        try {
     const index = this.closest("article");
     tableauplantes.splice(index, 1);
     chargerplantes();
@@ -190,6 +202,13 @@ formajouter.addEventListener("submit", async function (event) {
     setTimeout(function() {
         messageetat.classList.add("hidden");
     }, 3000);
+        } catch (error) {
+        messageetat.classList.remove("hidden");
+        messageetat.classList.add("text-red-500");
+        messageetat.textContent = "Échec de suppression !";
+        console.error(error);
+            
+        }
 })
     annulermodal.addEventListener("click", function(){
     modalsuppression.classList.add("hidden");

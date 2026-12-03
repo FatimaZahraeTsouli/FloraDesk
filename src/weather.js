@@ -6,11 +6,14 @@ const vent = document.getElementById("vent");
 const precipitations = document.getElementById("precipitations");
 const conseiltitre = document.getElementById("conseiltitre");
 const conseils = document.getElementById("conseils");
+const erreurMeteo = document.getElementById("erreurMeteo");
 
 
 
 // fetch meteo 
 async function meteo(){
+    try {
+        erreurMeteo.classList.add("hidden");
     const nomVille = ville.value;
     console.log(nomVille)
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=1&language=fr&countryCode=MA`;
@@ -26,9 +29,17 @@ async function meteo(){
     vent.textContent = current.wind_speed_10m + " km/h";
     precipitations.textContent = current.precipitation + " mm";
     conseil(current);
-    
+        } catch (error) {
+        erreurMeteo.textContent = "Impossible de récupérer les données météo!!";
+        erreurMeteo.classList.remove("hidden");
+
+        
+    }
 
 }
+
+
+
   meteo()
 rechercherville.addEventListener("click",  function(){
     meteo()

@@ -130,7 +130,8 @@ export async function chargerplantes(plantes = null) {
 
     }
     catch (error) {
-        erreur.textContent = error;
+        erreur.textContent = "Impossible de charger les plantes. Veuillez réessayer!!";
+        erreur.classList.add("text-2xl", "text-red-500", "font-semibold", "flex", "text-center", "justify-center", "items-center", "w-full", "col-span-full", "min-h-[50vh]")
         erreur.classList.remove("hidden");
         console.log(error);
     }
