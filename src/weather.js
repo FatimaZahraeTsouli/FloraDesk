@@ -4,11 +4,13 @@ const degree = document.getElementById("degree");
 const villecarte = document.getElementById("villecarte");
 const vent = document.getElementById("vent");
 const precipitations = document.getElementById("precipitations");
+const conseiltitre = document.getElementById("conseiltitre");
+const conseils = document.getElementById("conseils");
 
 
 
-
-export async function meteo(){
+// fetch meteo 
+async function meteo(){
     const nomVille = ville.value;
     console.log(nomVille)
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=1&language=fr&countryCode=MA`;
@@ -23,6 +25,7 @@ export async function meteo(){
     degree.textContent = current.apparent_temperature + " °C";
     vent.textContent = current.wind_speed_10m + " km/h";
     precipitations.textContent = current.precipitation + " mm";
+    conseil(current);
     
 
 }
@@ -30,3 +33,39 @@ export async function meteo(){
 rechercherville.addEventListener("click",  function(){
     meteo()
 })
+
+// conseils meteo 
+function conseil(current){
+    const temperature = current.apparent_temperature;
+    const vent = current.wind_speed_10m;
+    const pluie = current.precipitation;
+    if (vent > 30 ){
+        conseiltitre.textContent = "Vent fort";
+        conseils.textContent = "protégez vos plantes et évitez de les laisser dehors.";
+    } 
+    else if (vent > 15){
+        conseiltitre.textContent = "Vent modéré";
+        conseils.textContent = "surveilléz vos plantes.";
+    }
+    if (pluie > 5){
+        conseiltitre.textContent = "Pluie Importante";
+        conseils.textContent = "évitez d'arrosez vos plantes.";
+    }
+    else if (pluie > 0){
+        conseiltitre.textContent = "Pluie légére";
+        conseils.textContent = "réduisez l'arrosage si le sol est humide.";
+    }
+    if (temperature > 30){
+        conseiltitre.textContent = "Forte soliel";
+        conseils.textContent = "évitez d'exposer vos plantes directement au soleil.";
+    }
+    else if (temperature < 10){
+        conseiltitre.textContent = "Temps foid";
+        conseils.textContent = "protégez vos plantes du froid.";
+    }
+    else {
+        conseiltitre.textContent = "Conditions normale";
+        conseils.textContent = "maintenir un arrosage adapté.";      
+    }
+
+}
