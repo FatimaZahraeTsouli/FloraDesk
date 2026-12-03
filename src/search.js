@@ -34,3 +34,21 @@ export function filtrer(){
         };
     });
 }
+
+export function trier(){
+    trierinput.addEventListener("change", function(){
+    const tri = trierinput.value;
+    if(tri === "alphabet"){
+        tableauplantes.sort((a, b) => a.name.localeCompare(b.name));
+        chargerplantes(tableauplantes);
+    }
+    else if (tri === "prix"){
+        tableauplantes.sort((a, b) => a.price - b.price);
+        chargerplantes(tableauplantes);
+    }
+    else if (tri === "quantite"){
+        tableauplantes.sort((a, b) => a.quantity - b.quantity);
+        chargerplantes(tableauplantes);
+    } 
+    })
+}
