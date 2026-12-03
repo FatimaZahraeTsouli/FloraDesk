@@ -1,4 +1,4 @@
-import { chargerplantes, tableauplantes } from "./plants.js";
+import { chargerplantes, tableauplantes, getmode, getID, resetmode} from "./plants.js";
 import { validernom, validercategorie, validerquantite, validerprix } from "./validation.js";
 import { totaleplantes, totaleprix, referencetotale} from "./calculs.js";
 import {rechercher, filtrer, trier} from "./search.js";
@@ -36,9 +36,10 @@ await chargerplantes();
 // ouvrir et fermer la form 
 Ajouter.addEventListener("click", function () {
     formajouter.classList.remove("hidden");
-    annulerform.addEventListener("click", function () {
-        formajouter.classList.add("hidden");
-    })
+})
+
+annulerform.addEventListener("click", function () {
+    formulaireModal.classList.add("hidden");
 })
 
 
@@ -165,6 +166,29 @@ formajouter.addEventListener("submit", async function (event) {
     annulermodal.addEventListener("click", function(){
     modalsuppression.classList.add("hidden");
 })
+
+// modifier une plante 
+export function modifierplante(){
+    let mode = getmode();
+    let id = getID();
+    if (mode === "modifier"){
+        const plantemodifier = tableauplantes.find(plants => plants.id === id);
+        console.log(mode);
+        console.log(plantemodifier);
+        nominput.value = plantemodifier.name;
+        nomscientifiqueinput.value = plantemodifier.scientificName;
+        categorieinput.value = plantemodifier.category;
+        expositioninput.value = plantemodifier.exposition;
+        arrosageinput.value = plantemodifier.watering;
+        quantiteinput.value = plantemodifier.quantity;
+        prixinput.value = plantemodifier.price;
+    }
+    
+}
+document.addEventListener("modifier-plante", function(){
+    modifierplante();
+});
+
 
 // remplissage du cartes de valeur 
 totaleplantes();

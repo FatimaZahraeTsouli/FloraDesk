@@ -1,23 +1,43 @@
 const erreur = document.getElementById("erreur");
 const modalsuppression = document.getElementById("modalsuppression");
+const formulaireModal = document.getElementById("formulaireModal");
+const annulerform = document.getElementById("annulerform");
+const ajouterform = document.getElementById("ajouterform");
+
+
+
+let planteID = null;
+let mode = null;
+
+export function getmode(){
+    return mode;
+}
+export function getID(){
+    return planteID
+}
+
+export function resetmode(){
+    mode = null;
+    planteID = null
+}
 
 export let tableauplantes = [];
-export async function chargerplantes(plantes = null){
-    try{
-        if (tableauplantes.length === 0){
-        const reponse = await fetch("./plants.json");
-        if (!reponse.ok){
-            throw new Error ("Error lors du chargements du plantes!!!");
+export async function chargerplantes(plantes = null) {
+    try {
+        if (tableauplantes.length === 0) {
+            const reponse = await fetch("./plants.json");
+            if (!reponse.ok) {
+                throw new Error("Error lors du chargements du plantes!!!");
+            }
+            const data = await reponse.json();
+            tableauplantes = data.plants;
         }
-        const data = await reponse.json();
-        tableauplantes = data.plants;
-        }
-        if (plantes === null){
+        if (plantes === null) {
             plantes = tableauplantes
         }
         const liste = document.getElementById("listePlantes");
         liste.innerHTML = "";
-        if (plantes.length === 0){
+        if (plantes.length === 0) {
             const rien = document.createElement("p");
             rien.textContent = "Aucune plante trouvée!";
             rien.classList.add("text-4xl", "font-semibold", "flex", "text-center", "justify-center", "items-center", "w-full", "col-span-full", "min-h-[50vh]");
@@ -36,7 +56,7 @@ export async function chargerplantes(plantes = null){
             const image = document.createElement("img");
             image.src = plante.image;
             image.alt = plante.name;
-            image.className = "w-full h-52 object-cover"; 
+            image.className = "w-full h-52 object-cover";
             const categorie = document.createElement("span");
             categorie.textContent = plante.category;
             categorie.classList.add("absolute", "top-3", "right-3", "bg-pink-100", "text-pink-900", "px-3", "py-1", "rounded-full", "text-sm", "font-semibold");
@@ -62,14 +82,14 @@ export async function chargerplantes(plantes = null){
             prix.className = "text-2xl font-bold text-pink-900";
             const zonebottons = document.createElement("div");
             zonebottons.classList.add("flex", "gap-3", "mt-5");
-            const modifier = document.createElement("button");
+            let modifier = document.createElement("button");
             modifier.textContent = "Modifier";
             modifier.className = "flex-1 bg-pink-900 text-white py-2 rounded-xl hover:bg-pink-800";
             let supprimer = document.createElement("button");
             supprimer.textContent = "Supprimer";
             supprimer.className = "flex-1 border border-pink-900 text-pink-900 py-2 rounded-xl hover:bg-pink-50";
             const stock = document.createElement("span");
-            if (plante.quantity <= 5 ){
+            if (plante.quantity <= 5) {
                 stock.textContent = "stock critique";
                 stock.classList.add("bg-red-100", "text-red-700", "px-3", "py-1", "rounded-full", "text-xs", "font-semibold");
             } else {
@@ -86,16 +106,25 @@ export async function chargerplantes(plantes = null){
             zoneprix.append(prix, stock);
             information.append(exposition, arrosage, quantite);
             liste.appendChild(carte);
-            
-            
+
+
             // supprimer une plante 
-            supprimer.addEventListener("click", function(){
+            supprimer.addEventListener("click", function () {
                 modalsuppression.classList.remove("hidden");
             })
-});
 
-}
-    catch(error) {
+            // modifier une plante 
+            modifier.addEventListener("click", function () {
+                formulaireModal.classList.remove("hidden");
+                ajouterform.textContent = "Modifier";
+                mode = "modifier";
+                planteID = plante.id;
+                document.dispatchEvent(new Event("modifier-plante"));
+            })
+        });
+
+    }
+    catch (error) {
         erreur.textContent = error;
         erreur.classList.remove("hidden");
         console.log(error);
