@@ -7,16 +7,17 @@ const filtreinput = document.getElementById("filtre");
 const trierinput = document.getElementById("trier");
 
 
-// rechercher une plante 
+// rechercher une plante par nom
 export function rechercher(){
     rechercherinput.addEventListener("input", function(){
         const recherche = rechercherinput.value.toLowerCase().trim();
         const resultat = tableauplantes.filter(plants => 
-            plants.name.toLowerCase().includes(recherche)
+            plants.name.toLowerCase().includes(recherche) || plants.scientificName.toLowerCase().includes(recherche)
         );
         chargerplantes(resultat);
     });
 }
+
 
 // filtrer les plante 
 
