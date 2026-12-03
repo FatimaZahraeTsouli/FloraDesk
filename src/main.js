@@ -123,7 +123,24 @@ formajouter.addEventListener("submit", async function (event) {
         return;
     }
     try {
-        if (image) {
+        const mode = getmode();
+        if (mode === "modifier"){
+            const id = getID();
+            const index = tableauplantes.findIndex(plants => plants.id === id);
+            tableauplantes[index] = {
+                ...tableauplantes[index],
+                name : nom,
+                scientificName: nomscientifique,
+                "category": categorie,
+                "exposition": exposition,
+                "watering": arrosage,
+                "quantity": Number(quantite),
+                "price": Number(prix),
+                "image": image ? URL.createObjectURL(image) : tableauplantes[index].image
+            };
+        }
+        else{ 
+            if (image) {
             imageURL = URL.createObjectURL(image);
         }
         const nouvelleplante = {
@@ -137,13 +154,16 @@ formajouter.addEventListener("submit", async function (event) {
             "price": Number(prix),
             "image": imageURL
         };
-        console.log(nouvelleplante.id);
         tableauplantes.push(nouvelleplante);
+    }
         formajouter.classList.add("hidden");
         formajouter.reset();
+        resetmode();
+        ajouterform.textContent = "Ajouter";
         await chargerplantes();
         messageetat.classList.remove("hidden");
-        messageetat.textContent = "Ajouter avec succés";
+        messageetat.textContent = mode === "modifier" ? "Modification effectuée avec succès"
+        : "Ajouter avec succés";
     } catch (error) {
         erreurajout.textContent = "Une erreur est survenue lors de l'ajout.";
         erreurajout.classList.remove("hidden");
