@@ -1,21 +1,21 @@
 
 
 
-export function validernom(nom){
+export function validernom(nom) {
     const regexnom = /^[\p{L} ]+$/u;
     nom = nom.trim();
-    if(regexnom.test(nom)){
+    if (regexnom.test(nom)) {
         return true;
-    }else {
+    } else {
         return false;
     }
 }
 
 
-export function validercategorie(categorie){
+export function validercategorie(categorie) {
     const tableaucategorie = ["aromatique", "interieur", "fruitier", "succulente", "ornementale"];
     categorie = categorie.toLowerCase().trim();
-    if (tableaucategorie.includes(categorie)){
+    if (tableaucategorie.includes(categorie)) {
         return true;
     } else {
         return false;
@@ -23,20 +23,20 @@ export function validercategorie(categorie){
 }
 
 
-export function validerquantite(quantite){
+export function validerquantite(quantite) {
     const regexquantite = /^[\d]+$/;
-    if (regexquantite.test(quantite)){
+    if (regexquantite.test(quantite)) {
         return true;
     } else {
         return false;
     }
 }
 
-export function validerprix(prix){
+export function validerprix(prix) {
     const regexprix = /^\d+(\.\d)?$/;
-    if (regexprix.test(prix)){
+    if (regexprix.test(prix)) {
         return true;
     } else {
         return false;
-    }   
+    }
 }

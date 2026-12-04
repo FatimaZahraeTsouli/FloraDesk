@@ -1,7 +1,7 @@
-import { chargerplantes, tableauplantes, getmode, getID, resetmode} from "./plants.js";
+import { chargerplantes, tableauplantes, getmode, getID, resetmode } from "./plants.js";
 import { validernom, validercategorie, validerquantite, validerprix } from "./validation.js";
-import { totaleplantes, totaleprix, referencetotale} from "./calculs.js";
-import {rechercher, filtrer, trier} from "./search.js";
+import { totaleplantes, totaleprix, referencetotale } from "./calculs.js";
+import { rechercher, filtrer, trier } from "./search.js";
 
 const formajouter = document.getElementById("formulaireModal");
 const Ajouter = document.getElementById("Ajouter");
@@ -127,12 +127,12 @@ formajouter.addEventListener("submit", async function (event) {
     }
     let mode = getmode();
     try {
-        if (mode === "modifier"){
+        if (mode === "modifier") {
             const id = getID();
             const index = tableauplantes.findIndex(plants => plants.id === id);
             tableauplantes[index] = {
                 ...tableauplantes[index],
-                name : nom,
+                name: nom,
                 scientificName: nomscientifique,
                 "category": categorie,
                 "exposition": exposition,
@@ -142,23 +142,23 @@ formajouter.addEventListener("submit", async function (event) {
                 "image": image ? URL.createObjectURL(image) : tableauplantes[index].image
             };
         }
-        else{ 
+        else {
             if (image) {
-            imageURL = URL.createObjectURL(image);
+                imageURL = URL.createObjectURL(image);
+            }
+            const nouvelleplante = {
+                "id": "plt-" + String(Number(tableauplantes[tableauplantes.length - 1].id.slice(4)) + 1).padStart(3, "0"),
+                "name": nom,
+                "scientificName": nomscientifique,
+                "category": categorie,
+                "exposition": exposition,
+                "watering": arrosage,
+                "quantity": Number(quantite),
+                "price": Number(prix),
+                "image": imageURL
+            };
+            tableauplantes.unshift(nouvelleplante);
         }
-        const nouvelleplante = {
-            "id": "plt-" + String(Number(tableauplantes[tableauplantes.length - 1].id.slice(4)) + 1).padStart(3, "0"),
-            "name": nom,
-            "scientificName": nomscientifique,
-            "category": categorie,
-            "exposition": exposition,
-            "watering": arrosage,
-            "quantity": Number(quantite),
-            "price": Number(prix),
-            "image": imageURL
-        };
-        tableauplantes.unshift(nouvelleplante);
-    }
         formajouter.classList.add("hidden");
         formajouter.reset();
         resetmode();
@@ -166,15 +166,15 @@ formajouter.addEventListener("submit", async function (event) {
         await chargerplantes();
         messageetat.classList.remove("hidden", "text-red-500");
         messageetat.textContent = mode === "modifier" ? "Modification effectuée avec succès"
-        : "Ajouter avec succés";
-        setTimeout(function(){
+            : "Ajouter avec succés";
+        setTimeout(function () {
             messageetat.classList.add("hidden");
         }, 3000);
     } catch (error) {
         erreurajout.textContent = "Une erreur est survenue. Veuillez réessayer!!";
         erreurajout.classList.remove("hidden");
         setTimeout(function () {
-            erreurajout.classList.add("hidden"); 
+            erreurajout.classList.add("hidden");
         }, 3000);
         console.error(error);
         messageetat.classList.remove("hidden");
@@ -182,8 +182,8 @@ formajouter.addEventListener("submit", async function (event) {
         messageetat.textContent = mode === "modifier"
             ? "Échec de modification !"
             : "Échec d'ajout !";
-        setTimeout(function() {
-            messageetat.classList.add("hidden");    
+        setTimeout(function () {
+            messageetat.classList.add("hidden");
         }, 3000);
     }
 
@@ -191,34 +191,34 @@ formajouter.addEventListener("submit", async function (event) {
 
 
 // supprimer une plante
-    supprimermodal.addEventListener("click", function(){
-        try {
-    const index = this.closest("article");
-    tableauplantes.splice(index, 1);
-    chargerplantes();
-    modalsuppression.classList.add("hidden");
-    messageetat.classList.remove("hidden");
-    messageetat.textContent = "Supprimer avec succées";
-    setTimeout(function() {
-        messageetat.classList.add("hidden");
-    }, 3000);
-        } catch (error) {
+supprimermodal.addEventListener("click", function () {
+    try {
+        const index = this.closest("article");
+        tableauplantes.splice(index, 1);
+        chargerplantes();
+        modalsuppression.classList.add("hidden");
+        messageetat.classList.remove("hidden");
+        messageetat.textContent = "Supprimer avec succées";
+        setTimeout(function () {
+            messageetat.classList.add("hidden");
+        }, 3000);
+    } catch (error) {
         messageetat.classList.remove("hidden");
         messageetat.classList.add("text-red-500");
         messageetat.textContent = "Échec de suppression !";
         console.error(error);
-            
-        }
+
+    }
 })
-    annulermodal.addEventListener("click", function(){
+annulermodal.addEventListener("click", function () {
     modalsuppression.classList.add("hidden");
 })
 
 // modifier une plante 
-export function modifierplante(){
+export function modifierplante() {
     let mode = getmode();
     let id = getID();
-    if (mode === "modifier"){
+    if (mode === "modifier") {
         const plantemodifier = tableauplantes.find(plants => plants.id === id);
         console.log(mode);
         console.log(plantemodifier);
@@ -230,9 +230,9 @@ export function modifierplante(){
         quantiteinput.value = plantemodifier.quantity;
         prixinput.value = plantemodifier.price;
     }
-    
+
 }
-document.addEventListener("modifier-plante", function(){
+document.addEventListener("modifier-plante", function () {
     modifierplante();
 });
 

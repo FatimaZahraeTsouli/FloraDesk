@@ -1,4 +1,4 @@
-import {tableauplantes } from "./plants.js";
+import { tableauplantes } from "./plants.js";
 
 const plantes = document.getElementById("plantes");
 const valeur = document.getElementById("valeur");
@@ -7,7 +7,7 @@ const reference = document.getElementById("reference");
 
 
 // plantes en stock 
-export function totaleplantes(){
+export function totaleplantes() {
     const totale = tableauplantes.reduce((acc, plants) => {
         return acc + plants.quantity;
     }, 0);
@@ -17,8 +17,8 @@ export function totaleplantes(){
 
 // valeur totale du plantes 
 
-export function totaleprix(){
-    const prixtotale = tableauplantes.reduce((acc, plants) =>{
+export function totaleprix() {
+    const prixtotale = tableauplantes.reduce((acc, plants) => {
         return acc + (plants.quantity * plants.price);
     }, 0);
 
@@ -26,7 +26,7 @@ export function totaleprix(){
 }
 
 // reference 
-export function referencetotale(){
+export function referencetotale() {
     const referencevaleur = tableauplantes.length;
     reference.textContent = referencevaleur;
 }

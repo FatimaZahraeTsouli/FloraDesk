@@ -9,15 +9,23 @@
         content="Consultez les conditions météorologiques en temps réel avec FloraDesk. Découvrez la température, le vent et les précipitations pour adapter l'entretien et l'arrosage de vos plantes.">
     <link rel="stylesheet" href="./assets/css/style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- <script type="module" src="./src/main.js"></script> -->
     <script type="module" src="./src/weather.js"></script>
     <script type="module" src="./src/plants.js"></script>
     <script type="module" src="./src/validation.js"></script>
     <script type="module" src="./src/calculs.js"></script>
     <script type="module" src="./src/search.js"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
 
-<body>
+<body id="top">
+    <a class="fixed bottom-5 left-3 bg-[#384D38] text-amber-100 flex items-center justify-center text-5xl font-bold rounded-2xl w-10 h-19"
+        href="#bottom">↓</a>
+
+
     <header class="bg-amber-50 w-full h-20 md:h-40 flex md:flex-row items-center justify-between px-4 md:px-10">
 
         <img class="w-40 md:w-60 h-auto" src="assets/images/floradesk_logo_texte_384D38.png" alt="logo FloraDesk">
@@ -67,7 +75,7 @@
             </select>
             <button class="bg-[#384D38] text-white h-10 md:h-12 w-30 md:w-40 border rounded-2xl text-s md:text-2xl"
                 id="rechercherville">Rechercher</button>
-                <p id="erreurMeteo" class="hidden text-red-600 font-semibold"></p>
+            <p id="erreurMeteo" class="hidden text-red-600 font-semibold"></p>
 
         </section>
         <section class="h-100 md:h-150 mt-10 md:mx-10 relative">
@@ -78,7 +86,7 @@
                     <div>
                         <p id="villecarte"
                             class="font-semibold text-s md:text-xl h-10 w-20 md:w-30 rounded-2xl bg-gray-300 text-black text-center">
-                            </p>
+                        </p>
                     </div>
                     <div>
                         <p id="degree" class="font-bold text-3xl md:text-6xl"></p>
@@ -124,5 +132,9 @@
         lucide.createIcons();
     </script>
 
+    <a class="fixed top-5 right-5 bg-[#384D38] text-amber-100 flex justify-center items-center text-5xl font-bold rounded-2xl w-10 h-19"
+        href="#top">↑</a>
+    <div id="bottom"></div>
 </body>
+
 </html>

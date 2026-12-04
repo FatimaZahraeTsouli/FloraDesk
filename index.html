@@ -13,9 +13,16 @@
     <script type="module" src="./src/main.js"></script>
     <script type="module" src="./src/calculs.js"></script>
     <script type="module" src="./src/search.js"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
 
-<body>
+<body id="top">
+    <a class="fixed bottom-5 left-3 bg-pink-100 text-pink-900 flex items-center justify-center text-5xl font-bold rounded-2xl w-10 h-19"
+        href="#bottom">↓</a>
 
 
     <header class="bg-pink-900 w-full h-20 md:h-40 flex md:flex-row items-center justify-between px-4 md:px-10">
@@ -106,7 +113,7 @@
             </section>
             <p id="erreur" class="hidden">
             </p>
-            
+
             <section id="listePlantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
             </section>
 
@@ -136,7 +143,7 @@
                         <input placeholder="ex: Marjolaine Douce"
                             class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80" type="text"
                             id="nom">
-                            <p id="erreurnom" class="hidden text-red-500 text-sm mt-2"></p>
+                        <p id="erreurnom" class="hidden text-red-500 text-sm mt-2"></p>
                     </div>
 
                     <div class="grid grid-cols-1">
@@ -191,7 +198,7 @@
                             <input placeholder="ex: 46"
                                 class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8"
                                 id="quantite" type="number" required>
-                                <p id="erreurquantite" class="hidden text-red-500 text-sm mt-2"></p>
+                            <p id="erreurquantite" class="hidden text-red-500 text-sm mt-2"></p>
                         </div>
 
                         <div class="grid grid-cols-1">
@@ -199,7 +206,7 @@
                             <input placeholder="ex: 231"
                                 class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8" id="prix"
                                 type="number" required>
-                                <p id="erreurprix" class="hidden text-red-500 text-sm mt-2"></p>
+                            <p id="erreurprix" class="hidden text-red-500 text-sm mt-2"></p>
                         </div>
                     </div>
                 </div>
@@ -213,7 +220,7 @@
                         <p class="font-semibold text-pink-800">Veuillez ajouter une image ici.</p>
                         <input class="border rounded-xl border-pink-900 px-3 flex justify-center h-10" type="file"
                             id="image" name="image">
-                            <p id="erreurimage" class="hidden text-red-500 text-sm mt-2"></p>
+                        <p id="erreurimage" class="hidden text-red-500 text-sm mt-2"></p>
                     </div>
                 </div>
 
@@ -221,28 +228,32 @@
                     <button id="ajouterform" type="submit"
                         class="bg-pink-900 text-white font-semibold h-10 w-60 border rounded-2xl text-2xl"> +
                         Ajouter</button>
-                        <p id="erreurAjout" class="hidden text-red-500 text-sm mt-2"></p>
+                    <p id="erreurAjout" class="hidden text-red-500 text-sm mt-2"></p>
                     <button id="annulerform" type="button"
                         class="bg-pink-100 text-black font-semibold h-10 w-60 border rounded-2xl text-2xl">Annuler</button>
                 </div>
             </section>
         </div>
     </form>
-<div class="text-2xl font-semibold fixed bottom-5 left-5 z-50 w-80 text-center rounded-2xl h-10">
-    <p class="bg-pink-100 text-pink-800 hidden" id="message-etat"></p>
-</div>
-
-<div id="modalsuppression" class="hidden fixed inset-0 z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-pink-100 w-150 h-80 rounded-2xl flex justify-center items-center gap-10">
-    <div class="space-y-8">
-    <p class="text-red-500 text-5xl font-bold text-center">Supprimer</p>
-    <p class="text-2xl font-semibold text-center">Etes-vous sur de supprimer cette carte</p>
-    <div>
-    <button id="supprimermodal" class="bg-red-500 text-center rounded-2xl w-50 h-10">Supprimer</button>
-    <button id="annulermodal" class="bg-gray-300 text-center rounded-2xl w-50 h-10">Annuler</button>
+    <div class="text-2xl font-semibold fixed bottom-5 left-5 z-50 w-80 text-center rounded-2xl h-10">
+        <p class="bg-pink-100 text-pink-800 hidden" id="message-etat"></p>
     </div>
-    </div>
-</div>
 
+    <div id="modalsuppression"
+        class="hidden fixed inset-0 z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-pink-100 w-150 h-80 rounded-2xl flex justify-center items-center gap-10">
+        <div class="space-y-8">
+            <p class="text-red-500 text-5xl font-bold text-center">Supprimer</p>
+            <p class="text-2xl font-semibold text-center">Etes-vous sur de supprimer cette carte</p>
+            <div>
+                <button id="supprimermodal" class="bg-red-500 text-center rounded-2xl w-50 h-10">Supprimer</button>
+                <button id="annulermodal" class="bg-gray-300 text-center rounded-2xl w-50 h-10">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <a class="fixed top-5 right-5 bg-pink-100 text-pink-900 flex justify-center items-center text-5xl font-bold rounded-2xl w-10 h-19"
+        href="#top">↑</a>
+    <div id="bottom"></div>
 </body>
 
 </html>

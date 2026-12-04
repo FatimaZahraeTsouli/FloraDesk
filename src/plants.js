@@ -9,14 +9,14 @@ const messageetat = document.getElementById("message-etat");
 let planteID = null;
 let mode = null;
 
-export function getmode(){
+export function getmode() {
     return mode;
 }
-export function getID(){
+export function getID() {
     return planteID
 }
 
-export function resetmode(){
+export function resetmode() {
     mode = null;
     planteID = null
 }
@@ -43,11 +43,11 @@ export async function chargerplantes(plantes = null) {
         liste.innerHTML = "";
         if (plantes.length === 0) {
             const rien = document.createElement("p");
-            if(tableauplantes.length === 0){
+            if (tableauplantes.length === 0) {
                 rien.textContent = "Aucune plante disponible pour le moment!";
             }
             else {
-            rien.textContent = "Aucune plante trouvée!";
+                rien.textContent = "Aucune plante trouvée!";
             };
             rien.classList.add("text-4xl", "font-semibold", "flex", "text-center", "justify-center", "items-center", "w-full", "col-span-full", "min-h-[50vh]");
             liste.appendChild(rien);
