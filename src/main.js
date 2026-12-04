@@ -164,6 +164,9 @@ formajouter.addEventListener("submit", async function (event) {
         resetmode();
         ajouterform.textContent = "Ajouter";
         await chargerplantes();
+        totaleprix();
+        totaleplantes();
+
         messageetat.classList.remove("hidden", "text-red-500");
         messageetat.textContent = mode === "modifier" ? "Modification effectuée avec succès"
             : "Ajouter avec succés";
@@ -196,6 +199,7 @@ supprimermodal.addEventListener("click", function () {
         const index = this.closest("article");
         tableauplantes.splice(index, 1);
         chargerplantes();
+        referencetotale();
         modalsuppression.classList.add("hidden");
         messageetat.classList.remove("hidden");
         messageetat.textContent = "Supprimer avec succées";
