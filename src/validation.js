@@ -33,7 +33,7 @@ export function validerquantite(quantite) {
 }
 
 export function validerprix(prix) {
-    const regexprix = /^\d+(\.\d)?$/;
+    const regexprix = /^\d+(\.\d+)?$/;
     if (regexprix.test(prix)) {
         return true;
     } else {
