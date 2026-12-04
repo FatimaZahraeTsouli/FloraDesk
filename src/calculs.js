@@ -22,7 +22,7 @@ export function totaleprix() {
         return acc + (plants.quantity * plants.price);
     }, 0);
 
-    valeur.textContent = prixtotale + " MAD";
+    valeur.textContent = prixtotale.toFixed(2) + " MAD";
 }
 
 // reference 

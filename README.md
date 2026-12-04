@@ -59,9 +59,33 @@ L'objectif du projet est de faciliter la gestion quotidienne d'une pépinière g
 ![](/assets/images/meteo%20(3).png)
 ![](/assets/images/meteo%20(2).png)
 ![](/assets/images/meteo.png)
-![](/assets/images/dashboard%20(2).png)
 
-## 5. Structure du projet
+## 5. Instructions de lancement
+
+1. Cloner le projet :
+```bash
+git clone https://github.com/FatimaZahraeTsouli/FloraDesk.git
+```
+
+2. Accéder au dossier :
+```bash
+cd FloraDesk
+```
+
+3. Installer les dépendances :
+```bash
+npm install
+```
+
+4. Lancer Tailwind CSS :
+```bash
+npm run dev
+```
+
+5. Ouvrir `index.html` avec Live Server.
+6. ouvrir `meteo.html` avec Live Server.
+
+## 6. Structure du projet
 
 FloraDesk/
 │

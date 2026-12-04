@@ -139,10 +139,10 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 mt-10 gap-2">
 
                     <div class="grid grid-cols-1">
-                        <label class="font-bold" for="name">Nom</label>
+                        <label class="font-bold" for="name">Nom *</label>
                         <input placeholder="ex: Marjolaine Douce"
                             class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80" type="text"
-                            id="nom">
+                            id="nom" required>
                         <p id="erreurnom" class="hidden text-red-500 text-sm mt-2"></p>
                     </div>
 
@@ -154,7 +154,7 @@
                     </div>
 
                     <div class="grid grid-cols-1">
-                        <label class="font-bold" for="category">Catégorie</label>
+                        <label class="font-bold" for="category">Catégorie *</label>
                         <select class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 h-8 w-80"
                             name="category" id="categorie" required>
                             <option value="Aromatique">Aromatique</option>
@@ -194,7 +194,7 @@
 
                     <div class="flex mt-10 gap-10">
                         <div class="grid grid-cols-1">
-                            <label class="font-bold" for="quantite">Quantité</label>
+                            <label class="font-bold" for="quantite">Quantité *</label>
                             <input placeholder="ex: 46"
                                 class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8"
                                 id="quantite" type="number" required>
@@ -202,7 +202,7 @@
                         </div>
 
                         <div class="grid grid-cols-1">
-                            <label class="font-bold" for="price">Prix</label>
+                            <label class="font-bold" for="price">Prix *</label>
                             <input placeholder="ex: 231"
                                 class="border border-pink-900 text-black bg-pink-100 rounded-xl px-3 w-80 h-8" id="prix"
                                 type="number" step="0.01" required>
