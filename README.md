@@ -54,10 +54,33 @@ L'objectif du projet est de faciliter la gestion quotidienne d'une pépinière g
 ![](/assets/images/dashboard%20(5).png)
 ![](/assets/images/dashboard%20(2).png)
 
--captures d'écran de page météo
+- captures d'écran de page météo
 
 ![](/assets/images/meteo%20(3).png)
 ![](/assets/images/meteo%20(2).png)
 ![](/assets/images/meteo.png)
 ![](/assets/images/dashboard%20(2).png)
 
+## 5. Structure du projet
+
+FloraDesk/
+│
+├── assets/
+│   ├── images/
+│   └── css/
+│       └── style.css
+│
+├── src/
+│   ├── calculs.js
+│   ├── input.css
+│   ├── main.js
+│   ├── plants.js
+│   ├── search.js
+│   ├── validation.js
+│   └── weather.js
+│
+├── index.html
+├── meteo.html
+├── plants.json
+│
+└── README.md

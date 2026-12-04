@@ -1,8 +1,8 @@
 const erreur = document.getElementById("erreur");
 const modalsuppression = document.getElementById("modalsuppression");
 const formulaireModal = document.getElementById("formulaireModal");
-const annulerform = document.getElementById("annulerform");
 const ajouterform = document.getElementById("ajouterform");
+const messageetat = document.getElementById("message-etat");
 
 
 
@@ -25,12 +25,16 @@ export let tableauplantes = [];
 export async function chargerplantes(plantes = null) {
     try {
         if (tableauplantes.length === 0) {
+            messageetat.textContent = "Chargement en cours";
+            messageetat.classList.remove("hidden", "text-pink-800");
+            messageetat.classList.add("text-blue-800");
             const reponse = await fetch("./plants.json");
             if (!reponse.ok) {
                 throw new Error("Error lors du chargements du plantes!!!");
             }
             const data = await reponse.json();
             tableauplantes = data.plants;
+            messageetat.classList.add("hidden");
         }
         if (plantes === null) {
             plantes = tableauplantes
