@@ -50,32 +50,24 @@ function conseil(current) {
     const temperature = current.apparent_temperature;
     const vent = current.wind_speed_10m;
     const pluie = current.precipitation;
-    if (vent > 30) {
+    if (temperature < 10) {
+        conseiltitre.textContent = "temps froid";
+        conseils.textContent = "Protégez vos plantes du froid.";
+    }
+    else if (temperature > 30) {
+        conseiltitre.textContent = "Forte chaleur";
+        conseils.textContent = "Évitez d'exposer vos plantes directement au soleil.";
+    }
+    else if (pluie > 1) {
+        conseiltitre.textContent = "Pluie importante";
+        conseils.textContent = "Évitez d'arroser vos plantes.";
+    }
+    else if (vent > 15 ) {
         conseiltitre.textContent = "Vent fort";
-        conseils.textContent = "protégez vos plantes et évitez de les laisser dehors.";
-    }
-    else if (vent > 15) {
-        conseiltitre.textContent = "Vent modéré";
-        conseils.textContent = "surveilléz vos plantes.";
-    }
-    if (pluie > 5) {
-        conseiltitre.textContent = "Pluie Importante";
-        conseils.textContent = "évitez d'arrosez vos plantes.";
-    }
-    else if (pluie > 0) {
-        conseiltitre.textContent = "Pluie légére";
-        conseils.textContent = "réduisez l'arrosage si le sol est humide.";
-    }
-    if (temperature > 30) {
-        conseiltitre.textContent = "Forte soliel";
-        conseils.textContent = "évitez d'exposer vos plantes directement au soleil.";
-    }
-    else if (temperature < 10) {
-        conseiltitre.textContent = "Temps foid";
-        conseils.textContent = "protégez vos plantes du froid.";
+        conseils.textContent = "Protégez vos plantes et évitez de les laisser dehors.";
     }
     else {
-        conseiltitre.textContent = "Conditions normale";
+        conseiltitre.textContent = "Conditions normales";
         conseils.textContent = "maintenir un arrosage adapté.";
     }
 
