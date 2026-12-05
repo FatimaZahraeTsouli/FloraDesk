@@ -91,6 +91,7 @@
                         placeholder="Rechercher une plante" type="text" id="rechercher">
                 </div>
                 <div>
+                    <label for="filtre" class="sr-only">filtre</label>
                     <select class="text-pink-900 bg-white rounded-2xl font-semibold border-none h-10 w-full px-3"
                         name="filtre" id="filtre">
                         <option value="tous">Toutes les catégorie</option>
@@ -102,6 +103,7 @@
                     </select>
                 </div>
                 <div>
+                    <label for="trier" class="sr-only">trier</label>
                     <select class="text-pink-900 bg-white rounded-2xl font-semibold border-none h-10 w-full  px-3"
                         name="trier" id="trier">
                         <option value="" disabled selected>Tous</option>
@@ -236,7 +238,7 @@
         </div>
     </form>
     <div class="text-2xl font-semibold fixed bottom-5 left-5 z-50 w-80 text-center rounded-2xl h-10">
-        <p class="bg-pink-100 text-pink-800 hidden" id="message-etat"></p>
+        <p class=" mx-10 px-1 bg-pink-100 text-pink-800 rounded-2xl hidden" id="message-etat"></p>
     </div>
 
     <div id="modalsuppression"

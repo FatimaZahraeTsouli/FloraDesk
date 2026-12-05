@@ -20,7 +20,6 @@ const erreurnom = document.getElementById("erreurnom");
 const erreurcategorie = document.getElementById("erreurcategorie");
 const erreurquantite = document.getElementById("erreurquantite");
 const erreurprix = document.getElementById("erreurprix");
-const erreurimage = document.getElementById("erreurimage");
 const messageetat = document.getElementById("message-etat");
 const modalsuppression = document.getElementById("modalsuppression");
 const supprimermodal = document.getElementById("supprimermodal");
@@ -31,7 +30,25 @@ const annulermodal = document.getElementById("annulermodal");
 
 // afficher les plantes dans la page 
 
-await chargerplantes();
+async function afficherplantes(){
+    try {
+        await chargerplantes();
+        // remplissage du cartes de valeur 
+        totaleplantes();
+        totaleprix();
+        referencetotale();
+        messageetat.classList.remove("hidden");
+        messageetat.textContent = "Charger avec succées";
+        setTimeout(function() {
+            messageetat.classList.add("hidden");  
+        }, 3000);
+    } catch (error) {
+        console.log(error);
+        messageetat.classList.remove("hidden");
+        messageetat.textContent = "Echec de chargement!!";   
+    }
+}afficherplantes()
+
 
 // ouvrir et fermer la form 
 Ajouter.addEventListener("click", function () {
@@ -239,12 +256,6 @@ export function modifierplante() {
 document.addEventListener("modifier-plante", function () {
     modifierplante();
 });
-
-
-// remplissage du cartes de valeur 
-totaleplantes();
-totaleprix();
-referencetotale();
 
 
 // recherche, tri et filtrage 

@@ -59,6 +59,7 @@
         </section>
 
         <section class=" mt-7 mx-10 md:mx-30">
+            <label for="ville" class="sr-only">ville</label>
             <select
                 class="w-70 md:w-120 lg:w-200 h-10 md:h-12 border rounded-2xl bg-white text-[#384D38] font-semibold text-s md:text-2xl px-4"
                 name="villeinput" id="ville">
@@ -140,6 +141,10 @@
         <p class="italic font-serif text-white text-3xl px-10">Des plantes en bonnes santé, toute l'année.</p>
         <p class="text-center font-thin text-xl text-white">Tous droits réservés</p>
     </footer>
+
+    <div class="text-2xl font-semibold fixed bottom-5 left-5 z-50 w-80 text-center rounded-2xl h-10">
+        <p class=" mx-10 px-1 bg-[#384D38] text-amber-100 rounded-2xl hidden" id="message-etat"></p>
+    </div>
 
     <script>
         lucide.createIcons();
