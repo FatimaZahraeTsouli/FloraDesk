@@ -39,8 +39,8 @@ async function meteo() {
         conseil(current);
         messageetat.classList.remove("hidden");
         messageetat.textContent = "Chargée avec succée";
-        setTimeout(function() {
-            messageetat.classList.add("hidden");            
+        setTimeout(function () {
+            messageetat.classList.add("hidden");
         }, 3000);
     } catch (error) {
         erreurMeteo.textContent = "Impossible de récupérer les données météo!!";

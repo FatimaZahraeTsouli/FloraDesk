@@ -30,7 +30,7 @@ const annulermodal = document.getElementById("annulermodal");
 
 // afficher les plantes dans la page 
 
-async function afficherplantes(){
+async function afficherplantes() {
     try {
         await chargerplantes();
         // remplissage du cartes de valeur 
@@ -39,15 +39,15 @@ async function afficherplantes(){
         referencetotale();
         messageetat.classList.remove("hidden");
         messageetat.textContent = "Charger avec succées";
-        setTimeout(function() {
-            messageetat.classList.add("hidden");  
+        setTimeout(function () {
+            messageetat.classList.add("hidden");
         }, 3000);
     } catch (error) {
         console.log(error);
         messageetat.classList.remove("hidden");
-        messageetat.textContent = "Echec de chargement!!";   
+        messageetat.textContent = "Echec de chargement!!";
     }
-}afficherplantes()
+} afficherplantes()
 
 
 // ouvrir et fermer la form 

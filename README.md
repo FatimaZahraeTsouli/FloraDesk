@@ -87,6 +87,7 @@ npm run dev
 
 ## 6. Structure du projet
 
+```text
 FloraDesk/
 │
 ├── assets/
@@ -106,5 +107,8 @@ FloraDesk/
 ├── index.html
 ├── meteo.html
 ├── plants.json
-│
+├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
+```
