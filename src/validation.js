@@ -13,7 +13,7 @@ export function validernom(nom) {
 
 
 export function validercategorie(categorie) {
-    const tableaucategorie = ["aromatique", "interieur", "fruitier", "succulente", "ornementale"];
+    const tableaucategorie = ["Aromatique", "Plantes d'intérieur", "Arbre fruitier", "Succulente", "Plante ornementale"];
     categorie = categorie.toLowerCase().trim();
     if (tableaucategorie.includes(categorie)) {
         return true;
